@@ -1,1 +1,26 @@
+server:
+  replicaCount: 2             
+  retention: 2d
+  persistentVolume:
+    enabled: false             
+  service:
+    type: ClusterIP
+    servicePort: 80
 
+# Kubernetes object metrics (pods, deployments, replicas, restarts)
+kube-state-metrics:
+  enabled: true
+  replicas: 2                 
+
+# Node CPU / memory / disk metrics (DaemonSet: one pod per node, scales with nodes)
+prometheus-node-exporter:
+  enabled: true
+
+alertmanager:
+  enabled: true
+  replicaCount: 2          
+  persistence:
+    enabled: false
+
+prometheus-pushgateway:
+  enabled: false
